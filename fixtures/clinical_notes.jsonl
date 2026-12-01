@@ -1,0 +1,8 @@
+{"id": "n1", "text": "Patient reports chest pain and palpitations; ECG ordered.", "label": "cardiology"}
+{"id": "n2", "text": "History of arrhythmia; cardiac enzymes within range.", "label": "cardiology"}
+{"id": "n3", "text": "Recurrent migraine with aura; EEG unremarkable.", "label": "neurology"}
+{"id": "n4", "text": "Witnessed seizure episode; neuro consult requested.", "label": "neurology"}
+{"id": "n5", "text": "Hairline fracture of the wrist; cast applied for four weeks.", "label": "orthopedics"}
+{"id": "n6", "text": "Knee joint swelling after a fall; possible sprain.", "label": "orthopedics"}
+{"id": "n7", "text": "Low-grade fever and fatigue since three days; routine checkup.", "label": "general"}
+{"id": "n8", "text": "Seasonal cold with mild cough; vitals stable.", "label": "general"}
