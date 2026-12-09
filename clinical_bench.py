@@ -36,6 +36,8 @@ def validate_dataset(records, allowed_labels=ALLOWED_LABELS):
         rid = rec.get("id")
         if rid is None:
             errors.append("%s: missing id" % where)
+        elif not isinstance(rid, (str, int)) or isinstance(rid, bool):
+            errors.append("%s: id must be a string or integer" % where)
         elif rid in seen_ids:
             errors.append("%s: duplicate id %r" % (where, rid))
         else:
@@ -78,6 +80,8 @@ def label_distribution(records):
 
 def classification_metrics(y_true, y_pred, labels=ALLOWED_LABELS):
     """Per-label precision/recall/F1 plus overall accuracy."""
+    if len(y_true) != len(y_pred):
+        raise ValueError("y_true and y_pred must have the same length")
     per_label = {}
     for lab in labels:
         tp = sum(1 for t, p in zip(y_true, y_pred) if t == lab and p == lab)
