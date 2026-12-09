@@ -87,5 +87,16 @@ class TestMetrics(unittest.TestCase):
         self.assertEqual(dist, {"cardiology": 2, "neurology": 2, "orthopedics": 2, "general": 2})
 
 
+class TestRobustness(unittest.TestCase):
+    def test_unhashable_id_is_reported_not_raised(self):
+        records = [{"id": ["a"], "text": "x", "label": "general"}]
+        errors = cb.validate_dataset(records)
+        self.assertTrue(any("id" in e for e in errors))
+
+    def test_length_mismatch_is_rejected(self):
+        with self.assertRaises(ValueError):
+            cb.classification_metrics(["general", "general"], ["general"])
+
+
 if __name__ == "__main__":
     unittest.main()
